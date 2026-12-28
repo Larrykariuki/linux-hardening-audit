@@ -72,6 +72,26 @@ The AVC messages include:
 `permissive=1`
 which indicates that SELinux was operating in permissive mode when those events were recorded also these SELinux policy denials were logged but not enforced as access blocks by SELinux
 
+### 5. Process Identification
+#### 5.1 Identifying Affected Processes
+To identifying processes associated with selected AVC messages, I used:
+`ps -p 96479,2858 -o pid,ppid,user,comm,args`
+The output identified:
+- PID 96479 as a Firefox ESR content process running under the kali account.
+- PID 2858 as a gjs process executing the GNOME Desktop Icons extension.
+
+  #### 5.2 Investigating the Parent Process
+  To examine the parent of the gjs process, I ran:
+  `ps -p 2042 -o pid,ppid,user,comm,args`
+  The output identified PID 2042 as:
+  `/usr/bin/gnome-shell --mode=user`
+  This established that GNOME shell was the parent process of the identified gjs process
+
+  #### 5.3 Firefox Parent Process
+  The Firefox content process reported parent PID 98859
+  When I attempted to inspect that PID, no process information was returned. The parent process had exited by the time the command was executed                             
+  
+
 #### 4.5 Initial Assessment
 The logs show that several processes generated SELinux policy-denial messages. These observation do not, by themselves, establish malicious activity or compromised system, further investigation of the affected processes, their execution context and associated system activity is necessary before drawing conclusions 
   
