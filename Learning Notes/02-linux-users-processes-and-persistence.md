@@ -67,7 +67,7 @@ USER: Account running the process
 - Unnecessarily broad sudo permisions can create privilege-escalation risks in the system and the company 
 
 ### 7. Login and Authentication records
-- The commands include
+- The commands are
 ```
 last
 lastlog
@@ -75,19 +75,19 @@ lastlog
 - Authentication logs can also be reveiwed using
 ``sudo journalctl``
 
-- Repeated failed login attempts, unfamiliar login activity and unexpected succesfful authentication deserves investigation
+- Repeated failed login attempts, unfamiliar login activity and unexpected succesfful authentication deserves an investigation
 
 ### 8. Scheduled tasks and persistence
-cron allows commands to run automatically on a schedule
+cron allows commands to run automatically
 Example 
 ``****root/path/to/script``
 This represent a command that is scheduled to run every minute as root
 
-An unexpected scheduled tasks may indicate unauthorised persistence. Their origin and purpose should be verified
+An unexpected scheduled tasks may indicate an unauthorised persistence. Their origin and purpose should be verified
 
 ### 9. Systemd services
 systemd manages services and other system processes
-the useful commands include
+the useful commands are
 ```
 systemctl status service-name
 systemctl list-units --type=service
