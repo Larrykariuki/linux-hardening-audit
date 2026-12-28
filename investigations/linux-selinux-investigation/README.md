@@ -65,5 +65,13 @@ The messages include operations such as :
 - getattr - requesting information about an objects attributes
 - execmem - requesting permission to use executable memory
 
-  The  execmem events involving Firefox and gjs are worth examining in context. Some applications and runtime environments use executable memory for legitimate functions but the log entry alone does not establish why the permission was requested.
+The  execmem events involving Firefox and gjs are worth examining in context. Some applications and runtime environments use executable memory for legitimate functions but the log entry alone does not establish why the permission was requested.
+
+#### 4.4 Permissive Mode Indicator
+The AVC messages include:
+`permissive=1`
+which indicates that SELinux was operating in permissive mode when those events were recorded also these SELinux policy denials were logged but not enforced as access blocks by SELinux
+
+#### 4.5 Initial Assessment
+The logs show that several processes generated SELinux policy-denial messages. These observation do not, by themselves, establish malicious activity or compromised system, further investigation of the affected processes, their execution context and associated system activity is necessary before drawing conclusions 
   
