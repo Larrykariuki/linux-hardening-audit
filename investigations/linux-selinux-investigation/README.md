@@ -16,17 +16,17 @@ To examine the SElinux configuration on my kali purple system, I executed the fo
 #### Observed Results
 The command returned the following important information:
 
-setting              observed value
+| Setting      |        observed value |
 ____________________________________
-SELinux status        Enabled
+| SELinux status   |     Enabled |
 ____________________________________
-Loaded policy name    Default
+| Loaded policy name |   Default |
 ____________________________________
-Current mode          Permissive
+| Current mode    |      Permissive |
 ____________________________________
-Mode from config file  Permissive
+| Mode from config file | Permissive |
 ____________________________________
-SELinux filesystem     /sys/fs/selinux
+| SELinux filesystem   |  /sys/fs/selinux |
 
 #### Analysis
 SELinux is enabled on the system and the default security policy is loaded but the current operating mode is permissive. In this mode, SELinux records policy violations but does not block operations because of those SElinux policy denials.
