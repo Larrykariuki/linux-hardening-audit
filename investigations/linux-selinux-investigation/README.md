@@ -32,11 +32,38 @@ ____________________________________
 SELinux is enabled on the system and the default security policy is loaded but the current operating mode is permissive. In this mode, SELinux records policy violations but does not block operations because of those SElinux policy denials.
 The configured mode is also permissive, which means it is the system configuration that specifies permissive mode. The distinction is important because an AVC denial recorded in permissive mode does not necessarily mean that an operation was blocked by SELinux.
 
-Security Observation
+#### Security Observation
 SELinux is active in permissive mode rather than enforcing mode. Therefore, SELinux policy violations are logged for analysis, but SELinux is not enforcing those policy restrictions and no configuration changes were made during the investigation
 
+### 4. SELinux AVC Denial Analysis
 
+#### 4.1 Reveiwing SELinux Kernel Messages
+I investigated the kernel logs to identify SELinux-related messages using the following command
+`sudo journalctl -k --no-pager -o cat| grep -i 'avc:' | tail -n 10`
+The command displays the ten most recent kernel log entries that contains SELinux AVC messages
 
+#### 4.2 Observed Events
+The output contained AVC denial messages that involve several processes and security contexts
+| Process |   Observed activity  |
+______________________________________
+| dbus-daemon |  Denied operations involving file descriptors and temporary filesystem objects that are associated with fwupd_t andfwupd_tmpfs_t |
+_________________________________________________________________________________________________________________________________________________
+| Firefox content process | An execmem denial was recorded |
+__________________________________________________________________________________________________________________________________________________
+| systemd-journal | Denied read and directory search operations systemd-related objects |
+___________________________________________________________________________________________________________________________________________________
+| debian-sa 1  | A getattr denial involving /run/systemd/system was recorded |
+____________________________________________________________________________________________________________________________________________________
+| gjs   | An execmem denial was recorded
 
-|
-|
+#### 4.3 Understanding the AVC Messages
+An AVC stands for (Access Vector Cache) which is a denial message that records an access operation that SELinux policy did not permit.
+The messages include operations such as :
+- read - requesting permission to read an object
+- write - requesting permission to modify an object
+- search - requesting permission to search a directory
+- getattr - requesting information about an objects attributes
+- execmem - requesting permission to use executable memory
+
+  The  execmem events involving Firefox and gjs are worth examining in context. Some applications and runtime environments use executable memory for legitimate functions but the log entry alone does not establish why the permission was requested.
+  
