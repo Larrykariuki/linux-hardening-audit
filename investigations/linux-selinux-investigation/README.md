@@ -84,17 +84,17 @@ The output identified:
 - PID 96479 as a Firefox ESR content process running under the kali account.
 - PID 2858 as a gjs process executing the GNOME Desktop Icons extension.
 
-  #### 5.2 Investigating the Parent Process
-  To examine the parent of the gjs process, I ran:
-  `ps -p 2042 -o pid,ppid,user,comm,args`
-  The output identified PID 2042 as:
-  `/usr/bin/gnome-shell --mode=user`
-  This established that GNOME shell was the parent process of the identified gjs process
+#### 5.2 Investigating the Parent Process
+To examine the parent of the gjs process, I ran:
+`ps -p 2042 -o pid,ppid,user,comm,args`
+The output identified PID 2042 as:
+`/usr/bin/gnome-shell --mode=user`
+This established that GNOME shell was the parent process of the identified gjs process
 
-  #### 5.3 Firefox Parent Process
-  The Firefox content process reported parent PID 98859 ,When I attempted to inspect that PID, no process information was returned. The parent process exited by the time the command was executed so i could not confirm its identity
+#### 5.3 Firefox Parent Process
+The Firefox content process reported parent PID 98859 ,When I attempted to inspect that PID, no process information was returned. The parent process exited by the time the command was executed so i could not confirm its identity
 
-  #### 5.4 Initial Process Assessment
-  The identified processes were associated with Firefox ESR and the GNOME desktop environment. Their identification provides useful context for understanding the AVC messages. But however identifying a process does not independently establish why it requested a particular permission or prove that its activity is harmless further investigations would be needed to establish the full context of each and every event
+#### 5.4 Initial Process Assessment
+The identified processes were associated with Firefox ESR and the GNOME desktop environment. Their identification provides useful context for understanding the AVC messages. But however identifying a process does not independently establish why it requested a particular permission or prove that its activity is harmless further investigations would be needed to establish the full context of each and every event
   
 
