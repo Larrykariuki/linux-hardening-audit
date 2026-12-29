@@ -72,6 +72,10 @@ The AVC messages include:
 `permissive=1`
 which indicates that SELinux was operating in permissive mode when those events were recorded also these SELinux policy denials were logged but not enforced as access blocks by SELinux
 
+#### 4.5 Initial Assessment
+The logs show that several processes generated SELinux policy-denial messages. These observation do not, by themselves, establish malicious activity or compromised system, further investigation of the affected processes, their execution context and associated system activity is necessary before drawing any conclusions 
+
+  
 ### 5. Process Identification
 #### 5.1 Identifying Affected Processes
 To identifying processes associated with selected AVC messages, I used:
@@ -88,10 +92,9 @@ The output identified:
   This established that GNOME shell was the parent process of the identified gjs process
 
   #### 5.3 Firefox Parent Process
-  The Firefox content process reported parent PID 98859
-  When I attempted to inspect that PID, no process information was returned. The parent process had exited by the time the command was executed                             
+  The Firefox content process reported parent PID 98859 ,When I attempted to inspect that PID, no process information was returned. The parent process exited by the time the command was executed so i could not confirm its identity
+
+  #### 5.4 Initial Process Assessment
+  The identified processes were associated with Firefox ESR and the GNOME desktop environment. Their identification provides useful context for understanding the AVC messages. But however identifying a process does not independently establish why it requested a particular permission or prove that its activity is harmless further investigations would be needed to establish the full context of each and every event
   
 
-#### 4.5 Initial Assessment
-The logs show that several processes generated SELinux policy-denial messages. These observation do not, by themselves, establish malicious activity or compromised system, further investigation of the affected processes, their execution context and associated system activity is necessary before drawing conclusions 
-  
