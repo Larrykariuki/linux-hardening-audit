@@ -13,6 +13,8 @@ The objective of this investigation is to investigate SELinux AVC denial message
 ### 3. SELinux Configuration
 To examine the SElinux configuration on my kali purple system, I executed the following command
 `sestatus`
+![SESTATUS OUTPUT](../../screenshots/SESTATUS.png)
+
 #### Observed Results
 The command returned the following important information:
 
@@ -40,6 +42,7 @@ SELinux is active in permissive mode rather than enforcing mode. Therefore, SELi
 #### 4.1 Reveiwing SELinux Kernel Messages
 I investigated the kernel logs to identify SELinux-related messages using the following command
 `sudo journalctl -k --no-pager -o cat| grep -i 'avc:' | tail -n 10`
+![SELINUX AVC MESSAGES](../../screenshots/SELINUX-AVC-MESSAGES.png)
 The command displays the ten most recent kernel log entries that contains SELinux AVC messages
 
 #### 4.2 Observed Events
@@ -101,6 +104,7 @@ The identified processes were associated with Firefox ESR and the GNOME desktop 
 #### 6.1 Checking for ausearch
 I attempted to search for recent SELinux AVC events using the following command
 `sudo ausearch -m AVC,USER_AVC -ts recent` and the command returned `sudo: auserach: command not found` which indicated that the ausearch utility was not available on the system.
+
 #### 6.2 Checking the auditd Service
 I checked the status of the Linux Audit daemon using: `systemctl status auditd` The system reported that the auditd service could not be found
 #### 6.3 Checking installed Audit Packages 
