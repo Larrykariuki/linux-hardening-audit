@@ -96,5 +96,18 @@ The Firefox content process reported parent PID 98859 ,When I attempted to inspe
 
 #### 5.4 Initial Process Assessment
 The identified processes were associated with Firefox ESR and the GNOME desktop environment. Their identification provides useful context for understanding the AVC messages. But however identifying a process does not independently establish why it requested a particular permission or prove that its activity is harmless further investigations would be needed to establish the full context of each and every event
+
+### 6.Audit Tool Availability
+#### 6.1 Checking for ausearch
+I attempted to search for recent SELinux AVC events using the following command
+`sudo ausearch -m AVC,USER_AVC -ts recent` and the command returned `sudo: auserach: command not found` which indicated that the ausearch utility was not available on the system.
+#### 6.2 Checking the auditd Service
+I checked the status of the Linux Audit daemon using: `systemctl status auditd` The system reported that the auditd service could not be found
+#### 6.3 Checking installed Audit Packages 
+I then checked whether the audit packages were installed using the command `dpkg -l | grep -E 'auditd | audispd-plugins'` and no matching installed packages were listed
+#### 6.4 Investigation Limits
+The absence of these tools means that i could not use ausearch to perform a dedicated search of audit records but however i was able to examine SELinux-related kernel messages through `journalctl`
+This investigation therefore relied on the available kernel logs rather than a complete auditd-based analysis.
+No audit packages were installed and no system configuration changes were made.
   
 
