@@ -104,11 +104,14 @@ The identified processes were associated with Firefox ESR and the GNOME desktop 
 #### 6.1 Checking for ausearch
 I attempted to search for recent SELinux AVC events using the following command
 `sudo ausearch -m AVC,USER_AVC -ts recent` and the command returned `sudo: auserach: command not found` which indicated that the ausearch utility was not available on the system.
+![AUSEARCH](../../screenshots/ausearch.png)
 
 #### 6.2 Checking the auditd Service
 I checked the status of the Linux Audit daemon using: `systemctl status auditd` The system reported that the auditd service could not be found
+![AUDIT STATUS](../../screenshots/systemctl-audit.png)
 #### 6.3 Checking installed Audit Packages 
 I then checked whether the audit packages were installed using the command `dpkg -l | grep -E 'auditd | audispd-plugins'` and no matching installed packages were listed
+![AUDIT PACKAGES](../../screenshots/dpkg.png)
 #### 6.4 Investigation Limits
 The absence of these tools means that i could not use ausearch to perform a dedicated search of audit records but however i was able to examine SELinux-related kernel messages through `journalctl`
 This investigation therefore relied on the available kernel logs rather than a complete auditd-based analysis.
