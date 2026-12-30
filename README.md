@@ -17,7 +17,8 @@
    
 
 # Evidence
-- The screenshots of commands and exercises are stored in the [screenshots folder](screenshots/)
+- The screenshots of commands and exercises are stored in the
+-  [screenshots folder](screenshots/)
   
 # Skills Practised
 - Linux command-line administration
