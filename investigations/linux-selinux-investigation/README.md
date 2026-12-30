@@ -156,7 +156,7 @@ This investigation improved my understanding of:
 No SELinux configuration changes were made during this investigation
 
 ### 9. Investigation Status
-- status: CLOSED
+- Status: CLOSED
 - Outcome: No confirmed malicious activity was established from the available evidence.
 - Investigation approach: Defensive Linux security analysis in a Kali Purple learning environment
   
