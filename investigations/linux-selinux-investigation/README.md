@@ -103,7 +103,7 @@ The identified processes were associated with Firefox ESR and the GNOME desktop 
 ### 6.Audit Tool Availability
 #### 6.1 Checking for ausearch
 I attempted to search for recent SELinux AVC events using the following command
-`sudo ausearch -m AVC,USER_AVC -ts recent` and the command returned `sudo: auserach: command not found` which indicated that the ausearch utility was not available on the system.
+`sudo ausearch -m AVC,USER_AVC -ts recent` and the command returned `sudo: auserach: command not found` which indicated that the `ausearch` utility was not available on the system.
 ![AUSEARCH](../../screenshots/ausearch.png)
 
 #### 6.2 Checking the auditd Service
@@ -116,5 +116,30 @@ I then checked whether the audit packages were installed using the command `dpkg
 The absence of these tools means that i could not use ausearch to perform a dedicated search of audit records but however i was able to examine SELinux-related kernel messages through `journalctl`
 This investigation therefore relied on the available kernel logs rather than a complete auditd-based analysis.
 No audit packages were installed and no system configuration changes were made.
-  
+
+### 7. Findings and Security Assesment
+#### 7.1 Confirmed Findings
+During the investigation, The following was established:
+- 1. SELinux was enabled on the kali purple system
+- 2. The SELinux policy loaded was default
+- 3. SELinux was operating in permissive mode
+- 4. Multiple AVC denial messages were present in the kernel logs
+- 5. The messages involved processes including dbus-daemon, Firefox, systemd-journal, debian-sa1 and gjs
+- 6. The Firefox content process and GNOME Desktop icons-related gjs process were identified
+- 7. The gjs process was traced to GNOME shell as its parent
+- 8. The `ausearch` utility and `auditd` service were unavailable during the investigation
+#### 7.2 Security Assesment
+The observed AVC messages indicate that some process operations did not match the loaded SELinux policy permissions.
+Because SELinux was running in permissive mode, the recorded policy denials were not enforced by SELinux
+The identified processes were associated with applications and desktop components however, process identification alone is insufficient to establish that every recorded event was expected or harmless.
+The available evidence did not establish malicious activity or system compromise
+#### 7.3 Investigation limits
+The investigation had the following limitations:
+- The system was operating in permissive mode, so the investigation did not test SELinux enforcement behaviour
+- The `ausearch` utility was not available
+- The `auditd` service was not found
+- The parent process of the Firefox content process had exited before it could be examined
+- The available log messages did not provide enough context to establish the cause of every AVC event
+
+Limitations should be considered when interpreting findings
 
