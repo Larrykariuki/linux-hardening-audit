@@ -1,6 +1,6 @@
 # Linux Hardening and Cybersecurity Journey
-This repository documents my practical learning in linux administration, networking and cybersecurity. 
-I am developing my technical knowledge through hands-on-exercises, Linux security investigations and documentation of findings from my learning environment 
+- This repository documents my practical learning in linux administration, networking and cybersecurity. 
+- I am developing my technical knowledge through hands-on-exercises, Linux security investigations and documentation of findings from my learning environment 
 
 # My Learning Notes
 - [01 Linux Command Line Foundations](01-linux-command-line-foundations.md)
@@ -8,12 +8,12 @@ I am developing my technical knowledge through hands-on-exercises, Linux securit
 
 # Security Investigations
 ## 1. WSDD Process Investigation
-Investigated the wssd process on kali purple to understand its purpose, parent process, installed package, executable location and network activity
- - [Browse my investigations](investigations/linux-wsdd-process-investigation)
+- Investigated the wssd process on kali purple to understand its purpose, parent process, installed package, executable location and network activity
+- [Browse my investigations](investigations/linux-wsdd-process-investigation)
 
 ## 2. Linux SELinux Investigation
-Examined and looked at SELinux configuration, AVC denial messages, affected processes and audit-tool availability
-[Browse my investigations](investigations/linux-selinux-investigation)
+- Examined and looked at SELinux configuration, AVC denial messages, affected processes and audit-tool availability
+- [Browse my investigations](investigations/linux-selinux-investigation)
    
 
 # Evidence
