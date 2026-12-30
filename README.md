@@ -3,8 +3,8 @@
 - I am developing my technical knowledge through hands-on-exercises, Linux security investigations and documentation of findings from my learning environment 
 
 # My Learning Notes
-- [01 Linux Command Line Foundations](01-linux-command-line-foundations.md)
-- [02 Linux Users, Processes and Persistence](02-linux-users-processes-and-persistence.md)
+- [01 Linux Command Line Foundations](Learning%20Notes/01-linux-command-line-foundations.md)
+- [02 Linux Users, Processes and Persistence](Learning%20Notes/02-linux-users-processes-and-persistence.md)
 
 # Security Investigations
 ## 1. WSDD Process Investigation
